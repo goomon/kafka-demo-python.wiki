@@ -45,7 +45,7 @@ The problem is for multi users case. To help you understand, I give two data tab
 
 * To get a series of type of data for each user, you need to cache or store records temporarily for aggregation.
 * High-level processing view might be as follows:
-  ![image](https://user-images.githubusercontent.com/122075041/215669317-c2aca48a-3220-41f4-a768-1fe3be1f1201.png)
+  ![image](https://user-images.githubusercontent.com/122075041/215669914-b6dafddb-d23e-48a3-bdeb-5d6043dc5577.png)
 * If you have another cool and clever solution for this processing issues, feel free to do it and go ahead!
 
 
