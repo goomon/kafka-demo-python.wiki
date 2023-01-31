@@ -46,12 +46,12 @@ The problem is for multi users case. To help you understand, I give two data tab
 * To get a series of type of data for each user, you need to cache or store records temporarily for aggregation.
 * High-level processing view might be as follows:
   ![image](https://user-images.githubusercontent.com/122075041/215669914-b6dafddb-d23e-48a3-bdeb-5d6043dc5577.png)
-* If you have another cool and clever solution for this processing issues, feel free to do it and go ahead!
+* If you have another better solution for this processing issue, feel free to do it!
 
 
 ### Reference
 
-To resolve this issue, I simply find some references to help you guys your processing process. Keep in mind! It's not mandatory!
+To resolve this issue, I simply find some references to help your processing process.
 If you have another good idea about this processing issue, absolutely you can apply your own idea!
 
 * [Kafka with Reids](https://www.ibm.com/support/pages/use-redis-cache-mechanism-handle-out-order-kafka-messages-hadoop-dev)
