@@ -8,4 +8,4 @@
 * [Topic schema](https://github.com/goomon/kafka-demo-python/wiki/Topic-schema)
 
 ## Consumer
-* [\[Tip\] Fetching data from topic](https://github.com/goomon/kafka-demo-python/wiki/Fetching-Data-from-topic)
+* [\[Tip\] Fetching data from topic](https://github.com/goomon/kafka-demo-python/wiki/Fetching-guideline)
