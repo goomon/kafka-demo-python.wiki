@@ -20,11 +20,23 @@ Let's take an example about accelerometer data.
 
 The problem is for multi users case. To help you understand, I give two data tables. It seems like relational database, but you should consider the table as snapshot of stream data in a topic.
 
-| key |                            value(JSON)                           |
-|:---:|:----------------------------------------------------------------:|
-|  3  | {"timestamp": 1495624128.375, "x": -25.0, y: 4.0, "z": 58.0}     |
-|  2  | {"timestamp": 1495437325.40625, "x": 28.0, "y": -6.0, "z": 55.0} |
-|  3  | {"timestamp": 1495624128.40625, "x": -26.0, "y": 4.0, "z": 58.0} |
-|  4  | {"timestamp": 1497342820.40625, "x": -47.0, "y": 4.0, "z": 43.0} |
-|  3  | {"timestamp": 1495624128.4375, "x": "-26", "y": "4", "z": "58"}  |
-|  -  | - |
+* Accelerometer(ACC) data
+
+    | key |                            value(JSON)                           |
+    |:---:|:----------------------------------------------------------------:|
+    |  3  | {"timestamp": 1495624128.375, "x": -25.0, y: 4.0, "z": 58.0}     |
+    |  2  | {"timestamp": 1495437325.40625, "x": 28.0, "y": -6.0, "z": 55.0} |
+    |  3  | {"timestamp": 1495624128.40625, "x": -26.0, "y": 4.0, "z": 58.0} |
+    |  4  | {"timestamp": 1497342820.40625, "x": -47.0, "y": 4.0, "z": 43.0} |
+    |  3  | {"timestamp": 1495624128.4375, "x": "-26", "y": "4", "z": "58"}  |
+    |  -  | - |
+* Electrodermal activity(EDA) data
+
+    | key |                   value(JSON)                   |
+    |:---:|:-----------------------------------------------:|
+    |  3  | {"timestamp": 1495624131.25, "value": 2.271016} |
+    |  2  | {"timestamp": 1495437329.25, "value": 0.475374} |
+    |  4  | {"timestamp": 1495624131.5, "value": 2.276141}  |
+    |  3  | {"timestamp": 1495437329.5, "value": 0.475374}  |
+    |  2  | {"timestamp": 1497342824.5, "value": 0.15478}   |
+    |  -  |                        -                        |
