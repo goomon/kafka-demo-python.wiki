@@ -50,5 +50,9 @@ The problem is for multi users case. To help you understand, I give two data tab
 
 
 ### Reference
+
+To resolve this issue, I simply find some references to help you guys your processing process. Keep in mind! It's not mandatory!
+If you have another good idea about this processing issue, absolutely you can apply your own idea!
+
 * [Kafka with Reids](https://www.ibm.com/support/pages/use-redis-cache-mechanism-handle-out-order-kafka-messages-hadoop-dev)
 * [Faust: Kafka-python stream processing library](https://faust.readthedocs.io/en/latest/)
