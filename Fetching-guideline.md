@@ -40,3 +40,11 @@ The problem is for multi users case. To help you understand, I give two data tab
     |  3  | {"timestamp": 1495437329.5, "value": 0.475374}  |
     |  2  | {"timestamp": 1497342824.5, "value": 0.15478}   |
     |  -  |                        -                        |
+
+---
+
+* To get a series of type of data for each user, you need to cache or store records temporarily for aggregation.
+
+### Reference
+* [Kafka with Reids](https://www.ibm.com/support/pages/use-redis-cache-mechanism-handle-out-order-kafka-messages-hadoop-dev)
+* [Faust: Kafka-python stream processing library](https://faust.readthedocs.io/en/latest/)
