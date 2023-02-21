@@ -2,28 +2,78 @@
 
 * Producers publish each record by JSON type.
 * Record schema always included `user_id` and `timestamp`.
-* According to data type, each message can have domain specific fields.
+* ~~According to data type, each message can have domain specific fields.~~
 
 ### Sensor data schema
 
-* Accelerometer(ACC)
-  ```json
-    {
-      "user_id": 2,
-      "timestamp": 1495437325.03125,
-      "x": 29.0,
-      "y": -6.0,
-      "z": 55.0
+From now on, we only manage one topic "data". And each record include multiple sensor data in 1 second. Because each sensor has its own sampling rate, each sensor data field has its sampling rate, Hz.
+
+```json
+{
+  "user_id": 1,
+  "timestamp": 12312412312,
+  "value": {
+    "acc": {
+      "hz": 32,
+      "value": [
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1},
+        {"x": 0.1, "y": 0.1, "z": 0.1}
+      ]
+    },
+    "bvp": {
+      "hz": 64,
+      "value": [
+        0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1,
+        0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1,
+        0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1,
+        0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1,
+        0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1,
+        0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1,
+        0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1,
+        0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1
+      ]
+    },
+    "eda": {
+      "hz": 4,
+      "value": [0.1, 0.1, 0.1, 0.1]
+    },
+    "hr": {
+      "hz": 1,
+      "value": [0.1]
     }
-    ```
-* Electrodermal activity(EDA), Heart rate(HR), etc
-  ```json
-    {
-      "user_id": 2,
-      "timestamp": 1495437325.25,
-      "value": 0.0
-    }
-    ```
+  }
+}
+```
 
 
 
