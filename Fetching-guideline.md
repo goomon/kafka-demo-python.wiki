@@ -1,53 +1,40 @@
-## Single user
+## How to consume data from topic?
 
-For single user, fetching from topic and data processing are not that hard. Because each topic only has single user record. 
-Let's take an example about accelerometer data.
- 
-| key |                            value(JSON)                           |
-|:---:|:----------------------------------------------------------------:|
-|  2  | {"timestamp": 1495624128.375, "x": -25.0, y: 4.0, "z": 58.0}     |
-|  2  | {"timestamp": 1495624128.750, "x": 28.0, "y": -6.0, "z": 55.0} |
-|  2  | {"timestamp": 1495624129.125, "x": -26.0, "y": 4.0, "z": 58.0} |
-|  2  | {"timestamp": 1495624129.500, "x": -47.0, "y": 4.0, "z": 43.0} |
-|  2  | {"timestamp": 1495624129.875, "x": "-26", "y": "4", "z": "58"}  |
-|  -  | - |
+By using confluent_kafka library, you can easily consume data from topic. You can just follow steps below:
 
-* In accordance with the table above, consumers just need to fetch the data without considering aggregation of the `user_id`. 
-* Consumers fetch the records based on methodology you want to use such as time-window slicing.
-* Without any efforts, you can get a series of data records.
+1. Define consumer object
+```python
+from configparser import ConfigParser
+from confluent_kafka import Consumer
 
-## Multi users
+config_parser = ConfigParser()
+config_parser.read("config/v1.ini")
+config = dict(config_parser["default"])
+config.update(config_parser["consumer"])
+consumer = Consumer(config)
+```
 
-The problem is for multi users case. To help you understand, I give two data tables. It seems like relational database, but you should consider the table as snapshot of stream data in a topic.
+2. Subscribe topic
+```python
+consumer.subscribe(["data"])
+```
 
-* Accelerometer(ACC) data
-
-    | key |                            value(JSON)                           |
-    |:---:|:----------------------------------------------------------------:|
-    |  3  | {"timestamp": 1495624128.375, "x": -25.0, y: 4.0, "z": 58.0}     |
-    |  2  | {"timestamp": 1495437325.40625, "x": 28.0, "y": -6.0, "z": 55.0} |
-    |  3  | {"timestamp": 1495624128.40625, "x": -26.0, "y": 4.0, "z": 58.0} |
-    |  4  | {"timestamp": 1497342820.40625, "x": -47.0, "y": 4.0, "z": 43.0} |
-    |  3  | {"timestamp": 1495624128.4375, "x": "-26", "y": "4", "z": "58"}  |
-    |  -  | - |
-* Electrodermal activity(EDA) data
-
-    | key |                   value(JSON)                   |
-    |:---:|:-----------------------------------------------:|
-    |  3  | {"timestamp": 1495624131.25, "value": 2.271016} |
-    |  2  | {"timestamp": 1495437329.25, "value": 0.475374} |
-    |  4  | {"timestamp": 1495624131.5, "value": 2.276141}  |
-    |  3  | {"timestamp": 1495437329.5, "value": 0.475374}  |
-    |  2  | {"timestamp": 1497342824.5, "value": 0.15478}   |
-    |  -  |                        -                        |
-
----
-
-* To get a series of type of data for each user, you need to cache or store records temporarily for aggregation.
-* High-level processing view might be as follows:
-  ![image](https://user-images.githubusercontent.com/122075041/215669914-b6dafddb-d23e-48a3-bdeb-5d6043dc5577.png)
-* If you have another better solution for this processing issue, feel free to do it!
-
+3. Poll and consume data
+```python
+try:
+    while True:
+        msg = consumer.poll(timeout=3)
+        if msg is None:
+            print("Waiting...")
+        elif msg.error():
+            print(f"ERROR: {msg.error()}")
+        else:
+            print(f"Consumes event from topic {msg.topic()}")
+except KeyboardInterrupt:
+    pass
+finally:
+    consumer.close()
+```
 
 ### Reference
 
